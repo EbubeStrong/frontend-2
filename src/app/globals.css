@@ -1,0 +1,506 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap'); */
+/* @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap"); */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+/* @import "swiper/css"; */
+/* @import "swiper/css/pagination"; */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Primary Colors */
+  --color-primary-blue-100: var(--primary-blue-100);
+  --color-primary-blue-200: var(--primary-blue-200);
+  --color-primary-blue-300: var(--primary-blue-300);
+  --color-primary-blue-400: var(--primary-blue-400);
+  --color-primary-blue-500: var(--primary-blue-500);
+
+  --color-primary-yellow-200: var(--primary-yellow-200);
+  --color-primary-yellow-300: var(--primary-yellow-300);
+  --color-primary-yellow-400: var(--primary-yellow-400);
+  --color-primary-yellow-500: var(--primary-yellow-500);
+
+  /* Secondary Colors */
+  --color-secondary-brown-100: var(--secondary-brown-100);
+  --color-secondary-brown-200: var(--secondary-brown-200);
+  --color-secondary-brown-300: var(--secondary-brown-300);
+  --color-secondary-brown-400: var(--secondary-brown-400);
+  --color-secondary-brown-500: var(--secondary-brown-500);
+
+  --color-secondary-orange-100: var(--secondary-orange-100);
+  --color-secondary-orange-200: var(--secondary-orange-200);
+  --color-secondary-orange-300: var(--secondary-orange-300);
+  --color-secondary-orange-400: var(--secondary-orange-400);
+  --color-secondary-orange-500: var(--secondary-orange-500);
+
+  /* State Colors */
+  --color-state-info: var(--state-info);
+  --color-state-success: var(--state-success);
+  --color-state-warning: var(--state-warning);
+  --color-state-error: var(--state-error);
+
+  /* Black & Grey Colors */
+  --color-black-1: var(--black-1);
+  --color-black-2: var(--black-2);
+  --color-black-3: var(--black-3);
+  --color-white: var(--white);
+  --color-grey-1: var(--grey-1);
+  --color-grey-2: var(--grey-2);
+  --color-grey-3: var(--grey-3);
+  --color-grey-4: var(--grey-4);
+  --color-grey-5: var(--grey-5);
+
+  /* Fonts */
+  --font-manrope: "Manrope, sans-serif";
+  --font-bricolage: "Bricolage Grotesque, sans-serif";
+  --font-bricolage-grotesque: "Bricolage Grotesque";
+  --font-luxurious-script: "Luxurious Script";
+
+  /* Spacing */
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-56: 56px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-120: 120px;
+
+  /* shadcn/ui Theme Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* ------ Color Palette ------ */
+  /* Primary Blue and shades */
+  --primary-blue-100: #aecfdc;
+  --primary-blue-200: #86a7b4;
+  --primary-blue-300: #5e7f8c;
+  --primary-blue-400: #365764;
+  --primary-blue-500: #0e2f3c;
+
+  /* Primary Yellow and shades */
+  --primary-yellow-200: #ffffb6;
+  --primary-yellow-300: #ffef8e;
+  --primary-yellow-400: #ffc766;
+  --primary-yellow-500: #e09f3e;
+
+  /* Secondary Brown and shades */
+  --secondary-brown-100: #fab7a0;
+  --secondary-brown-200: #d28f78;
+  --secondary-brown-300: #aa6750;
+  --secondary-brown-400: #823f28;
+  --secondary-brown-500: #5a1700;
+
+  /* Secondary Orange and shades */
+  --secondary-orange-100: #ffffa0;
+  --secondary-orange-200: #ffed78;
+  --secondary-orange-300: #ffc550;
+  --secondary-orange-400: #ff9d28;
+  --secondary-orange-500: #ff7500;
+
+  /* State Colors */
+  --state-info: #2f80ed;
+  --state-success: #27ae60;
+  --state-warning: #e2b93b;
+  --state-error: #eb5757;
+
+  /* Black Colors */
+  --black-1: #000000;
+  --black-2: #1d1d1d;
+  --black-3: #282828;
+  --white: #ffffff;
+
+  /* Grey Colors */
+  --grey-1: #333333;
+  --grey-2: #4f4f4f;
+  --grey-3: #828282;
+  --grey-4: #bdbdbd;
+  --grey-5: #e0e0e0;
+
+  /* ------ shadcn/ui Theme Tokens ------ */
+  --background: #ffffff;
+  --foreground: #0e2f3c;
+  --card: #ffffff;
+  --card-foreground: #0e2f3c;
+  --popover: #ffffff;
+  --popover-foreground: #0e2f3c;
+  --primary: #e09f3e;
+  --primary-foreground: #0e2f3c;
+  --secondary: #e0e0e0;
+  --secondary-foreground: #0e2f3c;
+  --muted: #e0e0e0;
+  --muted-foreground: #828282;
+  --accent: #0e2f3c;
+  --accent-foreground: #ffffff;
+  --destructive: #eb5757;
+  --destructive-foreground: #ffffff;
+  --border: #bdbdbd;
+  --input: #bdbdbd;
+  --ring: #0e2f3c;
+  --chart-1: #e09f3e;
+  --chart-2: #0e2f3c;
+  --chart-3: #27ae60;
+  --chart-4: #2f80ed;
+  --chart-5: #eb5757;
+  --sidebar: #0e2f3c;
+  --sidebar-foreground: #ffffff;
+  --sidebar-border: #365764;
+  --sidebar-accent: #365764;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-primary: #e09f3e;
+  --sidebar-primary-foreground: #0e2f3c;
+  --sidebar-ring: #e09f3e;
+
+  /* ------ Typography ------ */
+  /* BricolageGrotesque - Headings (1.1 x font size line height) */
+  --BricolageGrotesque-font-size-1: 56px;
+  --BricolageGrotesque-font-size-2: 48px;
+  --BricolageGrotesque-font-size-3: 40px;
+  --BricolageGrotesque-font-size-4: 32px;
+  --BricolageGrotesque-font-size-5: 24px;
+  --BricolageGrotesque-font-size-6: 20px;
+
+  --BricolageGrotesque-line-height-1: 61.6px;
+  --BricolageGrotesque-line-height-2: 52.8px;
+  --BricolageGrotesque-line-height-3: 44px;
+  --BricolageGrotesque-line-height-4: 35.2px;
+  --BricolageGrotesque-line-height-5: 26.4px;
+  --BricolageGrotesque-line-height-6: 22px;
+
+  /* Manrope - Body Text (1.4 x font size line height) */
+  --Manrope-large-bold-font-size: 20px;
+  --Manrope-medium-bold-font-size: 18px;
+  --Manrope-normal-bold-font-size: 16px;
+  --Manrope-small-bold-font-size: 14px;
+
+  --Manrope-large-regular-font-size: 20px;
+  --Manrope-medium-regular-font-size: 18px;
+  --Manrope-normal-regular-font-size: 16px;
+  --Manrope-small-regular-font-size: 14px;
+
+  --Manrope-large-bold-line-height: 28px;
+  --Manrope-medium-bold-line-height: 25.2px;
+  --Manrope-normal-regular-line-height: 22.4px;
+  --Manrope-small-bold-line-height: 19.6px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-manrope);
+  }
+}
+
+/* Custom Scroll Bar */
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* background-color: var(--primary-yellow-500); */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  gap: 10rem;
+  width: max-content;
+}
+
+.marquee__track--animate {
+  animation: marquee 35s linear infinite;
+}
+
+.marquee__track span {
+  white-space: nowrap;
+  font-size: 96px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding-left: 20rem;
+  font-family: var(--font-bricolage-grotesque);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none !important;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none !important;
+  }
+
+  .font-bricolage,
+  .font-bricolage-grotesque {
+    font-family: var(--font-bricolage-grotesque);
+  }
+
+  .font-manrope {
+    font-family: var(--font-manrope);
+  }
+}
+
+/* .bricolage-grotesque {
+  font-family: var(--font-bricolage-grotesque);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+} */
+
+.luxurious-script {
+  font-family: "Luxurious Script", "Luxurious Script Fallback";
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: 0;
+}
+
+/* Profile sidebar - sticky column pinned below the header */
+[data-slot="sidebar-wrapper"] {
+  min-height: calc(100svh - var(--header-height, 124px)) !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+[data-slot="sidebar-gap"] {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  [data-slot="sidebar-container"] {
+    position: sticky !important;
+    top: var(--header-height, 124px) !important;
+    bottom: auto !important;
+    height: calc(100svh - var(--header-height, 124px)) !important;
+    min-height: 0 !important;
+  }
+}
+
+/* Custom scrollbar for sidebar nav */
+[data-slot="sidebar-content"]::-webkit-scrollbar {
+  width: 4px;
+}
+[data-slot="sidebar-content"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-slot="sidebar-content"]::-webkit-scrollbar-thumb {
+  background-color: #0e2f3c;
+  border-radius: 4px;
+}
+[data-slot="sidebar-content"] {
+  scrollbar-width: thin;
+  scrollbar-color: #0e2f3c transparent;
+}
+
+/* Custom scrollbar for profile content body */
+[data-slot="sidebar-inset"]::-webkit-scrollbar {
+  width: 4px;
+}
+[data-slot="sidebar-inset"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-slot="sidebar-inset"]::-webkit-scrollbar-thumb {
+  background-color: #0e2f3c;
+  border-radius: 4px;
+}
+[data-slot="sidebar-inset"] {
+  scrollbar-width: thin;
+  scrollbar-color: #0e2f3c transparent;
+}
+
+/* Hide scrollbar on overall profile page body */
+html:has([data-slot="sidebar-wrapper"]),
+body:has([data-slot="sidebar-wrapper"]),
+main:has([data-slot="sidebar-wrapper"]) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html:has([data-slot="sidebar-wrapper"])::-webkit-scrollbar,
+body:has([data-slot="sidebar-wrapper"])::-webkit-scrollbar,
+body:has([data-slot="sidebar-wrapper"])::-webkit-scrollbar-track,
+body:has([data-slot="sidebar-wrapper"])::-webkit-scrollbar-thumb,
+main:has([data-slot="sidebar-wrapper"])::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Allow profile content area to grow with content */
+[data-slot="sidebar-inset"] {
+  height: auto;
+  min-height: 100%;
+}
+
+/* Profile cards swiper */
+.swiper-pagination.swiper-pagination {
+  position: static !important;
+}
+
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #bdbdbd;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background: #0e2f3c;
+}
+
+.deals-section .swiper-button-disabled {
+  display: none;
+}
+
+/* Homepage hero Swiper pagination (scoped to ImageCarousel) */
+.home-hero-swiper .swiper-pagination {
+  bottom: 5rem !important;
+}
+
+@media (min-width: 768px) {
+  .home-hero-swiper .swiper-pagination {
+    bottom: 8rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-swiper .swiper-pagination {
+    bottom: 12.75rem !important;
+  }
+}
+
+.home-hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.home-hero-swiper .swiper-pagination-bullet-active {
+  width: 40px;
+  height: 8px;
+  border-radius: 30px;
+  background: #ffffff;
+}
+
+@media (max-width: 500px) {
+  .deals-section .swiper-button-next,
+  .deals-section .swiper-button-prev {
+    /* display: none; */
+    width: 30px;
+    height: 30px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #0e2f3c;
+  }
+
+  .deals-section .swiper-navigation-icon {
+    color: #0e2f3c;
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (min-width: 501px) {
+  .deals-section .swiper-button-next,
+  .deals-section .swiper-button-prev {
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #0e2f3c;
+  }
+
+  .deals-section .swiper-navigation-icon {
+    color: #0e2f3c;
+    width: 20px;
+    height: 20px;
+  }
+
+  .deals-section .swiper {
+    overflow: visible;
+  }
+
+  .deals-section-swiper .swiper-wrapper {
+    overflow: visible;
+  }
+
+  .deals-section-swiper .swiper-slide {
+    overflow: visible;
+  }
+}

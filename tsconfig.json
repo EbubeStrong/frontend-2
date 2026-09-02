@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      // "@/core/*": ["./src/core/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/config/*": ["./src/config/*"],
+      "@/constants/*": ["./src/constants/*"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/services/*": ["./src/services/*"],
+      "@/store/*": ["./src/store/*"],
+      "@/types/*": ["./src/types/*"],
+      "@/data/*": ["./src/data/*"],
+      // "@/features/*": ["./src/features/*"],
+
+      "@/mocks/*": ["./src/data/*"],
+
+      "@/components/ui/*": ["./src/components/ui/*"],
+      "@/components/Layout/*": ["./src/components/Layout/*"],
+      "@/components/Theme/*": ["./src/components/Theme/*"],
+      "@/components/Common/*": ["./src/components/common/*"],
+      "@/components/Accommodation/*": ["./src/components/Pages/Accommodation/*"],
+      "@/components/Auth/*": ["./src/components/Auth/*"],
+      "@/components/Cities/*": ["./src/components/Cities/*"],
+      "@/components/Homepage/*": ["./src/components/Pages/Home/*"],
+      // "@/components/Notifications/*": ["./src/components/Notifications/*"],
+      "@/components/Profile/*": ["./src/components/Pages/Traveller/Profile/*"],
+      "@/components/ScrollRestoration/*": ["./src/components/ui/ScrollRestoration/*"],
+      
+      "@/components/*": ["./src/components/*"],
+
+
+      "@/public/*": ["./public/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

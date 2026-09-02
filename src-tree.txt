@@ -1,0 +1,277 @@
+﻿Folder PATH listing
+Volume serial number is A0F3-E34E
+C:\USERS\KC TECH\DOCUMENTS\MY_DOCS\FRONTEND\SRC
+|   proxy.tsx
+|   
++---app
+|   |   globals.css
+|   |   layout.tsx
+|   |   not-found.tsx
+|   |   
+|   +---(landing-page)
+|   |       layout.tsx
+|   |       page.tsx
+|   |       
+|   +---(main)
+|   |   |   layout.tsx
+|   |   |   
+|   |   \---(profile-dashboards)
+|   |       \---profile
+|   |           |   page.tsx
+|   |           |   
+|   |           +---help-and-feedback
+|   |           |       page.tsx
+|   |           |       
+|   |           +---payment-methods
+|   |           |       page.tsx
+|   |           |       
+|   |           +---personal-information
+|   |           |       page.tsx
+|   |           |       
+|   |           +---referrals-and-rewards
+|   |           |       page.tsx
+|   |           |       
+|   |           +---reservations-and-trips
+|   |           |       page.tsx
+|   |           |       
+|   |           +---security-privacy
+|   |           |       page.tsx
+|   |           |       
+|   |           \---settings
+|   |                   page.tsx
+|   |                   
+|   +---(onboarding)
+|   |   \---auth
+|   |       |   layout.tsx
+|   |       |   loading-spinner.tsx
+|   |       |   
+|   |       +---complete-signup
+|   |       |       page.tsx
+|   |       |       
+|   |       +---forgot-password
+|   |       |       page.tsx
+|   |       |       
+|   |       +---input-password
+|   |       |       page.tsx
+|   |       |       
+|   |       +---login
+|   |       |       page.tsx
+|   |       |       
+|   |       +---password-update
+|   |       |       page.tsx
+|   |       |       
+|   |       +---sign-up
+|   |       |       page.tsx
+|   |       |       
+|   |       +---verify-login
+|   |       |       page.tsx
+|   |       |       
+|   |       \---verify-signup
+|   |               page.tsx
+|   |               
+|   +---accommodation
+|   |   |   layout.tsx
+|   |   |   page.tsx
+|   |   |   
+|   |   \---payment
+|   |       |   page.tsx
+|   |       |   
+|   |       +---error
+|   |       |       page.tsx
+|   |       |       
+|   |       \---success
+|   |               page.tsx
+|   |               
+|   +---api
+|   |   \---auth
+|   |       \---[...nextauth]
+|   |               route.ts
+|   |               
+|   \---notifications
+|       \---messages
+|               page.tsx
+|               
++---components
+|   +---Accommodation
+|   |   +---Listing
+|   |   |       AccommodationCard.tsx
+|   |   |       AccommodationPage.tsx
+|   |   |       AccommodationSearchBar.tsx
+|   |   |       FiltersSidebar.tsx
+|   |   |       
+|   |   \---PaymentPage
+|   |           Banner.tsx
+|   |           BookingDetails.tsx
+|   |           CancellationPolicy.tsx
+|   |           ImportantInformation.tsx
+|   |           PaymentMethods.tsx
+|   |           PaymentOptions.tsx
+|   |           PaymentResult.tsx
+|   |           PaymentToast.tsx
+|   |           SpecialRequest.tsx
+|   |           TravelerInfo.tsx
+|   |           
+|   +---Auth
+|   |   |   CompleteSignup.tsx
+|   |   |   ForgotPassword.tsx
+|   |   |   InputPassword.tsx
+|   |   |   PasswordUpdate.tsx
+|   |   |   SignIn.tsx
+|   |   |   SignUp.tsx
+|   |   |   
+|   |   \---Layout
+|   |           AuthFormLayout.tsx
+|   |           AuthFormMotion.tsx
+|   |           AuthLayout.tsx
+|   |           DelayedFallback.tsx
+|   |           
+|   +---Common
+|   |       AuthForm.tsx
+|   |       BlogCards.tsx
+|   |       CommonForm.tsx
+|   |       PanelCard.tsx
+|   |       Rating.tsx
+|   |       SearchInput.tsx
+|   |       SectionHeading.tsx
+|   |       StateCards.tsx
+|   |       SwiperCarousel.tsx
+|   |       ToggleRow.tsx
+|   |       
+|   +---Homepage
+|   |   |   BundleHeader.tsx
+|   |   |   CategoryFeatureCard.tsx
+|   |   |   DealCard.tsx
+|   |   |   DealsSection.tsx
+|   |   |   HomePage.tsx
+|   |   |   HomeSearch.tsx
+|   |   |   ImageCarousel.tsx
+|   |   |   index.ts
+|   |   |   ShowingAvailableDates.tsx
+|   |   |   
+|   |   \---Layout
+|   |           BlogSection.tsx
+|   |           BundlesAndDealsSection.tsx
+|   |           LoveLetterSection.tsx
+|   |           QRCodeSection.tsx
+|   |           SavedRoutesSection.tsx
+|   |           SelectedCountryHomepage.tsx
+|   |           
+|   +---Icons
+|   |       index.tsx
+|   |       
+|   +---Layout
+|   |   |   Container.tsx
+|   |   |   Footer.tsx
+|   |   |   
+|   |   \---Heading
+|   |           Header.tsx
+|   |           LanguageSelector.tsx
+|   |           NavigationLinks.tsx
+|   |           UserMenu.tsx
+|   |           
+|   +---Notifications
+|   |   \---Messages
+|   |           ConversationPanel.tsx
+|   |           MessageBubble.tsx
+|   |           MessageComposer.tsx
+|   |           MessagesPage.tsx
+|   |           MessagesSidebar.tsx
+|   |           
+|   +---Profile
+|   |   +---Content
+|   |   |   +---Modules
+|   |   |   |       HelpsAndFeedback.tsx
+|   |   |   |       PaymentMethods.tsx
+|   |   |   |       PersonalInformation.tsx
+|   |   |   |       Referrals.tsx
+|   |   |   |       Reservations.tsx
+|   |   |   |       Security.tsx
+|   |   |   |       Settings.tsx
+|   |   |   |       
+|   |   |   \---Sections
+|   |   |           ProfileContent.tsx
+|   |   |           
+|   |   \---Sidebar
+|   |           ProfileSidebar.tsx
+|   |           ProfileSidebarContent.tsx
+|   |           ProfileSidebarIcons.tsx
+|   |           
+|   +---Theme
+|   |       ThemeProvider.tsx
+|   |       ThemeToggle.tsx
+|   |       
+|   \---UI
+|           Accordion.tsx
+|           Avatar.tsx
+|           Button.tsx
+|           Calendar.tsx
+|           Carousel.tsx
+|           Checkbox.tsx
+|           DatePicker.tsx
+|           DropdownMenu.tsx
+|           Form.tsx
+|           Input.tsx
+|           Label.tsx
+|           Popover.tsx
+|           Select.tsx
+|           Separator.tsx
+|           Sheet.tsx
+|           Sidebar.tsx
+|           Skeleton.tsx
+|           Sonner.tsx
+|           Switch.tsx
+|           Tabs.tsx
+|           Textarea.tsx
+|           Tooltip.tsx
+|           
++---config
+|       axios-server.ts
+|       client.ts
+|       query-client.ts
+|       
++---constants
+|       filters.ts
+|       footer.ts
+|       landing.ts
+|       navigation.ts
+|       profile.ts
+|       screens.ts
+|       
++---data
+|   \---mocks
+|           bookings.ts
+|           deals.ts
+|           homepage.ts
+|           
++---hooks
+|       use-mobile.ts
+|       
++---lib
+|   |   auth-tokens.ts
+|   |   format.ts
+|   |   providers.tsx
+|   |   react-query-client.tsx
+|   |   utils.ts
+|   |   
+|   \---schemas
+|           auth-forms.ts
+|           payment.ts
+|           
++---services
+|       authenticate.ts
+|       types.d.ts
+|       
++---store
+|       theme-store.ts
+|       
+\---types
+        accommodation.ts
+        auth.ts
+        constants.ts
+        forms.ts
+        home.ts
+        index.ts
+        mocks.ts
+        notifications.ts
+        schemas.ts
+        
